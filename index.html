@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire Diamond Top-Up (Demo)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff; /* White Background */
+      color: #333;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 20px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #111;
+    }
+
+    .step {
+      margin: 20px 0;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0 4px;
+      font-weight: bold;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #f9f9f9;
+      text-align: center;
+    }
+
+    .diamond {
+      font-size: 20px;
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔥 Free Fire Diamond Top-Up (Demo)</h2>
+
+    <!-- Step 1: Package -->
+    <div class="step">
+      <label>Select Package</label>
+      <select id="package">
+        <option value="">-- Choose --</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+
+    <!-- Step 2: Game ID -->
+    <div class="step">
+      <label>Enter Game UID</label>
+      <input type="text" id="uid" placeholder="Enter your Free Fire ID">
+    </div>
+
+    <!-- Step 3: Diamond -->
+    <div class="step">
+      <label>Select Diamonds</label>
+      <select id="diamonds">
+        <option value="">-- Choose --</option>
+        <option value="100">100 🔷 = 90৳</option>
+        <option value="210">210 🔷 = 190৳</option>
+        <option value="530">530 🔷 = 480৳</option>
+        <option value="1080">1080 🔷 = 950৳</option>
+      </select>
+    </div>
+
+    <!-- Step 4: Payment -->
+    <div class="step">
+      <label>Payment Method</label>
+      <select id="payment">
+        <option value="">-- Choose --</option>
+        <option value="bkash">Bkash</option>
+        <option value="nagad">Nagad</option>
+      </select>
+    </div>
+
+    <!-- Step 5: Transaction -->
+    <div class="step">
+      <label>Enter Transaction ID</label>
+      <input type="text" id="trxid" placeholder="e.g. TXN12345...">
+    </div>
+
+    <button onclick="submitForm()">Confirm</button>
+
+    <div id="result" class="result hidden"></div>
+  </div>
+
+  <script>
+    function submitForm() {
+      let pkg = document.getElementById("package").value;
+      let uid = document.getElementById("uid").value;
+      let diamonds = document.getElementById("diamonds").value;
+      let payment = document.getElementById("payment").value;
+      let trxid = document.getElementById("trxid").value;
+      let resultBox = document.getElementById("result");
+
+      if (!pkg || !uid || !diamonds || !payment || !trxid) {
+        alert("⚠️ Please fill all fields!");
+        return;
+      }
+
+      resultBox.innerHTML = `
+        ✅ Order Successful! <br><br>
+        <span class="diamond">${diamonds} 🔷</span> will be added to UID: <b>${uid}</b><br>
+        Payment: <b>${payment.toUpperCase()}</b><br>
+        Transaction ID: <b>${trxid}</b>
+      `;
+      resultBox.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
